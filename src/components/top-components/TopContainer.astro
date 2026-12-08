@@ -1,3 +1,7 @@
+---
+import { SITE_NAME } from '../../site';
+---
+
 <div class="top-container">
   <div class="top-grid-container">
     <div class="top-grid-copy-box">
@@ -9,7 +13,7 @@
     </div>
     <div class="top-grid-text">
       <p>
-        蓼食う本の虫制作室は、Webを中心にさまざまなクリエイティブを提供する制作プロダクションです。<br /><br />
+        {SITE_NAME}は、Webを中心にさまざまなクリエイティブを提供する制作プロダクションです。<br /><br />
       </p>
       <p>
         デザイン、コーディング、写真撮影、文章執筆などを一気通貫で担当いたします。<br />
@@ -109,8 +113,7 @@
 
     .top-grid-copy-box {
       margin-inline: auto;
-      border-left: none;
-      padding-left: 0;
+      padding-left: 16px;
     }
 
     .top-grid-text {

@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import TadekuImage from '../../assets/tadeku.png';
 import TenkaishaImage from '../../assets/tenkaisha.png';
-import CatImage from '../../assets/cat-in-the-park.png';
+import AnanmarkImage from '../../assets/ananmark.png';
 ---
 
 <div class="works-container">
@@ -23,11 +23,11 @@ import CatImage from '../../assets/cat-in-the-park.png';
       <p class="works-list-item-category">Webサイト / 写真 / 広報 / チラシ</p>
     </div>
     <div class="works-list-item">
-      <a href="https://atohs.me/cat-in-the-park" target="_blank" rel="noopener noreferrer">
-        <Image src={CatImage} alt="Cat in the park. のWebサイトのスクリーンショット" />
+      <a href="https://anan-mark.com/" target="_blank" rel="noopener noreferrer">
+        <Image src={AnanmarkImage} alt="ANANMARK Webサイトのスクリーンショット" />
       </a>
-      <p class="works-list-item-title">Cat in the Park.</p>
-      <p class="works-list-item-category">動画 / 写真 / Webサイト</p>
+      <p class="works-list-item-title">ANANMARK</p>
+      <p class="works-list-item-category">Webサイト / 記事制作 / SEO</p>
     </div>
   </div>
 </div>
@@ -79,6 +79,7 @@ import CatImage from '../../assets/cat-in-the-park.png';
     height: 200px;
     width: 100%;
     object-fit: cover;
+    object-position: top center;
     border: 2px solid var(--color-black);
   }
 

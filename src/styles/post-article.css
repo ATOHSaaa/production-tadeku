@@ -173,8 +173,8 @@
 
 @media screen and (max-width: 768px) {
   .post-container {
-    margin: 40px 16px;
-    padding: 24px;
+    margin: 40px var(--space-gutter);
+    padding: var(--space-gutter-lg);
   }
 
   .post-title {

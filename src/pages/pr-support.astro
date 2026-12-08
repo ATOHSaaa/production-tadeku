@@ -1,8 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageContainer from '../components/PageContainer.astro';
+import { pageTitle as buildPageTitle } from '../site';
 
-const pageTitle = '広報支援 - 蓼食う本の虫制作室';
+const pageTitle = buildPageTitle('広報支援');
 ---
 
 <BaseLayout pageTitle={pageTitle}>

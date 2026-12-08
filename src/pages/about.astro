@@ -1,15 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageContainer from '../components/PageContainer.astro';
+import { SITE_NAME, pageTitle as buildPageTitle } from '../site';
 
-const pageTitle = '当制作室について - 蓼食う本の虫制作室';
+const pageTitle = buildPageTitle('当制作室について');
 ---
 
 <BaseLayout pageTitle={pageTitle}>
   <PageContainer>
     <h1>当制作室について</h1>
     <p>
-      蓼食う本の虫制作室は、Webを中心にさまざまなクリエイティブを提供する制作プロダクションです。
+      {SITE_NAME}は、Webを中心にさまざまなクリエイティブを提供する制作プロダクションです。
     </p>
     <p>
       企画からWebデザイン、写真撮影、取材、ライティング、コーディング、アクセス解析、SEO、SNS運用まで幅広く対応。時には、チラシやパンフレットなど紙ものの制作も手がけています。

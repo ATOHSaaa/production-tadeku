@@ -1,15 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageContainer from '../components/PageContainer.astro';
+import { SITE_NAME, pageTitle as buildPageTitle } from '../site';
 
-const pageTitle = 'Web担当代行 - 蓼食う本の虫制作室';
+const pageTitle = buildPageTitle('Web担当代行');
 ---
 
 <BaseLayout pageTitle={pageTitle}>
   <PageContainer>
     <h1>Web担当代行</h1>
     <p>
-      蓼食う本の虫制作室では、企業や団体のWeb担当者様の業務をサポートする「Web担当代行」サービスを提供しています。Webサイトの更新やコンテンツ制作、アクセス解析、SEO対策、SNS運用など、幅広い業務に対応可能です。
+      {SITE_NAME}では、企業や団体のWeb担当者様の業務をサポートする「Web担当代行」サービスを提供しています。Webサイトの更新やコンテンツ制作、アクセス解析、SEO対策、SNS運用など、幅広い業務に対応可能です。
     </p>
     <p>
       事前に月ごとの想定稼働時間を設定し、その範囲内で必要な業務を柔軟に対応いたします。急な対応が必要な場合も、可能な限り迅速に対応いたしますので、ご相談ください。
