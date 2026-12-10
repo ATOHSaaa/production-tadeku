@@ -1,8 +1,13 @@
-<div class="marquee" role="presentation" data-marquee>
-  <div class="marquee-track">
-    <div class="marquee-inner">Design Dev SEO Writing Edit Photo Design Dev SEO Writing Edit Photo</div>
-    <div class="marquee-inner" aria-hidden="true">Design Dev SEO Writing Edit Photo Design Dev SEO Writing Edit Photo</div>
+<div class="marquee" data-marquee>
+  <div class="marquee-viewport">
+    <div class="marquee-track">
+      <div class="marquee-inner">つくる — Design — つたえる — Writing — ひろげる — Photo — Edit — SEO —</div>
+      <div class="marquee-inner" aria-hidden="true">つくる — Design — つたえる — Writing — ひろげる — Photo — Edit — SEO —</div>
+    </div>
   </div>
+  <button type="button" class="marquee-toggle" data-marquee-toggle aria-pressed="false">
+    停止
+  </button>
 </div>
 
 <script>
@@ -12,18 +17,22 @@
 
     const track = marquee.querySelector('.marquee-track');
     const firstInner = track?.querySelector('.marquee-inner');
+    const toggle = marquee.querySelector('[data-marquee-toggle]');
     if (!track || !firstInner) return;
 
     let offset = 0;
     let segmentWidth = 0;
     let rafId = 0;
+    let paused = false;
 
     const measure = () => {
-      segmentWidth = firstInner.offsetWidth + 16;
+      const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0;
+      segmentWidth = firstInner.offsetWidth + gap;
     };
 
     const tick = () => {
-      offset -= 0.6;
+      if (paused) return;
+      offset -= 0.45;
       if (segmentWidth > 0 && Math.abs(offset) >= segmentWidth) {
         offset += segmentWidth;
       }
@@ -31,14 +40,23 @@
       rafId = requestAnimationFrame(tick);
     };
 
+    const setPaused = (next) => {
+      paused = next;
+      if (toggle) {
+        toggle.setAttribute('aria-pressed', String(paused));
+        toggle.textContent = paused ? '再生' : '停止';
+      }
+      if (paused) {
+        cancelAnimationFrame(rafId);
+      } else {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    toggle?.addEventListener('click', () => setPaused(!paused));
     measure();
     window.addEventListener('resize', measure);
     rafId = requestAnimationFrame(tick);
-
-    return () => {
-      cancelAnimationFrame(rafId);
-      window.removeEventListener('resize', measure);
-    };
   }
 
   function initMarquees() {
@@ -51,32 +69,50 @@
 
 <style>
   .marquee {
-    overflow: hidden;
-    white-space: nowrap;
-    font-size: 2.5rem;
-    margin-top: 64px;
+    display: flex;
+    align-items: center;
     background-color: var(--color-black);
     color: var(--color-white);
-    font-weight: bold;
-    letter-spacing: 0.05em;
-    padding: 16px 0;
+  }
+
+  .marquee-viewport {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
   }
 
   .marquee-track {
     display: flex;
     width: max-content;
-    gap: 1rem;
+    gap: 1.5rem;
+    padding-block: 0.7rem;
     will-change: transform;
   }
 
   .marquee-inner {
     flex-shrink: 0;
+    font-weight: 500;
+    font-size: clamp(0.95rem, 0.85rem + 0.6vw, 1.2rem);
+    letter-spacing: 0.06em;
+    white-space: nowrap;
   }
 
-  @media screen and (max-width: 768px) {
-    .marquee {
-      margin-top: 48px;
-      font-size: 1.5rem;
-    }
+  .marquee-toggle {
+    flex-shrink: 0;
+    margin-right: 0.75rem;
+    border: 1px solid var(--color-white);
+    background-color: var(--color-black);
+    color: var(--color-white);
+    font-family: var(--font-sans);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    padding: 0.3rem 0.65rem;
+    cursor: pointer;
+  }
+
+  .marquee-toggle:focus-visible {
+    outline: 2px solid var(--color-white);
+    outline-offset: 3px;
   }
 </style>

@@ -20,7 +20,7 @@ const sortedPosts = allPosts
 
 <div class="blog-posts">
   <h2 class="blog-posts-heading">
-    制作日誌<span class="section-label">BLOG</span>
+    <span class="section-label">Journal</span>制作日誌
   </h2>
   {sortedPosts.length === 0 ? (
     <p class="blog-posts-empty">まだ記事はありません。公開まで少々お待ちください。</p>
@@ -74,20 +74,20 @@ const sortedPosts = allPosts
   }
 
   .blog-posts-heading {
-    text-align: center;
-    font-size: 2rem;
-    font-weight: bold;
-    margin-bottom: 48px;
-    letter-spacing: 0.05em;
+    font-weight: 700;
+    font-size: clamp(1.85rem, 1.2rem + 2.2vw, 3rem);
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.06em;
+    line-height: 1.25;
   }
 
   .section-label {
     display: block;
-    font-size: 0.45em;
-    font-weight: normal;
-    color: var(--color-text-muted);
-    letter-spacing: 0.2em;
-    margin-top: 8px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--color-black);
+    letter-spacing: 0.18em;
+    margin-bottom: 0.35rem;
   }
 
   .blog-posts-empty {
@@ -96,7 +96,7 @@ const sortedPosts = allPosts
     line-height: 1.8;
     color: var(--color-text-muted);
     padding: 48px 24px;
-    border: 2px solid var(--color-black);
+    border: 1px solid var(--color-black);
     background-color: var(--color-white);
   }
 
@@ -108,7 +108,7 @@ const sortedPosts = allPosts
 
   .blog-post-item {
     background-color: var(--color-white);
-    border: 2px solid var(--color-black);
+    border: 1px solid var(--color-black);
     padding: 24px;
   }
 
@@ -165,7 +165,7 @@ const sortedPosts = allPosts
     padding: 4px 12px;
     font-size: 0.8rem;
     font-weight: bold;
-    border: 2px solid var(--color-black);
+    border: 1px solid var(--color-black);
   }
 
   .blog-posts-footer {
@@ -175,7 +175,7 @@ const sortedPosts = allPosts
 
   .blog-posts-view-all {
     display: inline-block;
-    border: 2px solid var(--color-black);
+    border: 1px solid var(--color-black);
     padding: 14px 32px;
     font-weight: bold;
     text-decoration: none;

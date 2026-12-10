@@ -3,121 +3,117 @@ import { Image } from 'astro:assets';
 import TadekuImage from '../../assets/tadeku.png';
 import TenkaishaImage from '../../assets/tenkaisha.png';
 import AnanmarkImage from '../../assets/ananmark.png';
+
+const works = [
+  {
+    href: 'https://tadeku.net/',
+    image: TadekuImage,
+    alt: '蓼食う本の虫Webサイトのスクリーンショット',
+    title: '蓼食う本の虫',
+    category: 'Webサイト / 記事制作 / SNS運用',
+  },
+  {
+    href: 'https://tenkai.org',
+    image: TenkaishaImage,
+    alt: '転回社Webサイトのスクリーンショット',
+    title: '一般社団法人転回社',
+    category: 'Webサイト / 写真 / 広報 / チラシ',
+  },
+  {
+    href: 'https://anan-mark.com/',
+    image: AnanmarkImage,
+    alt: 'ANANMARK Webサイトのスクリーンショット',
+    title: 'ANANMARK',
+    category: 'Webサイト / 記事制作 / SEO',
+  },
+];
 ---
 
-<div class="works-container">
-  <h2>制作実績<span class="section-label">WORKS</span></h2>
-  <div class="works-list">
-    <div class="works-list-item">
-      <a href="https://tadeku.net/" target="_blank" rel="noopener noreferrer">
-        <Image src={TadekuImage} alt="蓼食う本の虫Webサイトのスクリーンショット" />
-      </a>
-      <p class="works-list-item-title">蓼食う本の虫</p>
-      <p class="works-list-item-category">Webサイト / 記事制作 / SNS運用</p>
-    </div>
-    <div class="works-list-item">
-      <a href="https://tenkai.org" target="_blank" rel="noopener noreferrer">
-        <Image src={TenkaishaImage} alt="転回社Webサイトのスクリーンショット" />
-      </a>
-      <p class="works-list-item-title">一般社団法人転回社</p>
-      <p class="works-list-item-category">Webサイト / 写真 / 広報 / チラシ</p>
-    </div>
-    <div class="works-list-item">
-      <a href="https://anan-mark.com/" target="_blank" rel="noopener noreferrer">
-        <Image src={AnanmarkImage} alt="ANANMARK Webサイトのスクリーンショット" />
-      </a>
-      <p class="works-list-item-title">ANANMARK</p>
-      <p class="works-list-item-category">Webサイト / 記事制作 / SEO</p>
-    </div>
+<section class="works" id="works">
+  <div class="split-title">
+    <h2>制作実績</h2>
   </div>
-</div>
+  <div class="works-grid">
+    {
+      works.map((work) => (
+        <article class="work">
+          <a href={work.href} target="_blank" rel="noopener noreferrer">
+            <Image src={work.image} alt={work.alt} />
+            <span class="work-text">
+              <span class="work-title">{work.title}</span>
+              <span class="work-category">{work.category}</span>
+            </span>
+          </a>
+        </article>
+      ))
+    }
+  </div>
+</section>
 
 <style>
-  .works-container {
-    max-width: var(--width-content);
-    margin: 80px auto;
-    padding: 0 var(--space-gutter-lg);
+  .works-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
   }
 
-  .works-container h2 {
-    text-align: center;
-    font-size: 2rem;
-    font-weight: bold;
-    letter-spacing: 0.05em;
-    margin-bottom: 48px;
-  }
-
-  .section-label {
-    display: block;
-    font-size: 0.45em;
-    font-weight: normal;
-    color: var(--color-text-muted);
-    letter-spacing: 0.2em;
-    margin-top: 8px;
-  }
-
-  .works-list {
-    max-width: var(--width-content);
+  .work a {
     display: flex;
-    flex-wrap: wrap;
-    margin: 0 auto;
-    justify-content: space-between;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    color: inherit;
+    text-decoration: none;
+    background: var(--color-white);
+    border: 2px solid var(--color-black);
+    border-radius: var(--radius-card);
   }
 
-  .works-list-item {
-    width: 30%;
-    margin-bottom: 48px;
-  }
-
-  .works-list-item a:focus-visible {
+  .work a:focus-visible {
     outline: 2px solid var(--color-black);
     outline-offset: 4px;
-    display: block;
   }
 
-  .works-list-item img {
-    height: 200px;
+  .work :global(img) {
+    display: block;
     width: 100%;
+    aspect-ratio: 16 / 10;
     object-fit: cover;
     object-position: top center;
-    border: 2px solid var(--color-black);
+    background: var(--color-surface-alt);
   }
 
-  .works-list-item-title {
-    font-size: 1.1em;
-    font-weight: bold;
-    margin-top: 12px;
+  .work-text {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.9rem 0.95rem 1rem;
   }
 
-  .works-list-item-category {
-    font-size: 0.85em;
+  .work-title {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+
+  .work-category {
     color: var(--color-text-muted);
-    margin-top: 4px;
+    font-size: 0.78rem;
+    line-height: 1.5;
   }
 
-  @media screen and (max-width: 768px) {
-    .works-container {
-      margin: 60px auto;
-      padding: 0 var(--space-gutter);
+  @media (prefers-reduced-motion: no-preference) {
+    .work :global(img) {
+      transition: transform 0.6s ease;
     }
 
-    .works-container h2 {
-      font-size: 1.6rem;
-      margin-bottom: 32px;
+    .work a:hover :global(img) {
+      transform: scale(1.03);
     }
+  }
 
-    .works-list {
-      flex-direction: column;
-      justify-content: flex-start;
-    }
-
-    .works-list-item {
-      width: 100%;
-      margin-bottom: 36px;
-    }
-
-    .works-list-item:last-child {
-      margin-bottom: 0;
+  @media screen and (max-width: 800px) {
+    .works-grid {
+      grid-template-columns: 1fr;
     }
   }
 </style>

@@ -1,2 +1,51 @@
----
----
+<footer class="site-footer">
+  <p class="site-footer-name">TADEKU WORKS</p>
+  <p>熊本市の制作室</p>
+  <a
+    href="https://forms.gle/c7Ls3MysYAQVouBQ7"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    お問い合わせ →
+  </a>
+  <p class="site-footer-copy">© 2026 TADEKU WORKS</p>
+</footer>
+
+<style>
+  .site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 1.25rem;
+    margin-top: 1.5rem;
+    padding: 0.25rem 0.2rem 0;
+    font-size: 0.85rem;
+  }
+
+  .site-footer-name {
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .site-footer a {
+    color: inherit;
+    font-weight: 700;
+  }
+
+  .site-footer a:focus-visible {
+    outline: 2px solid var(--color-black);
+    outline-offset: 3px;
+  }
+
+  .site-footer-copy {
+    margin-left: auto;
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+  }
+
+  @media screen and (max-width: 700px) {
+    .site-footer-copy {
+      margin-left: 0;
+    }
+  }
+</style>

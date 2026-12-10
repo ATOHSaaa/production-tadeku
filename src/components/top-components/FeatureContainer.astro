@@ -1,135 +1,77 @@
-<div class="feature-container">
-  <div class="feature-line">
-    <h2>当制作室の特徴<span class="section-label">FEATURE</span></h2>
-    <div class="feature-list">
-      <div class="feature-list-item">
-        <div class="feature-list-item-text">
-          <h3>制作から運用まで一気通貫で対応</h3>
-          <p>
-            企画からWebデザイン、写真撮影、取材、ライティング、コーディング、アクセス解析、SEO、SNS運用まで、Web制作・Web運用にかかわることは一通り対応可能です。
-          </p>
-          <p>
-            また、チラシや名刺、ポスターなどグラフィックデザインの経験もございます。
-          </p>
-          <p>
-            対応が難しい領域については外部パートナーのご紹介なども可能ですので、まずはご相談ください。
-          </p>
-        </div>
-      </div>
-      <div class="feature-list-item">
-        <div class="feature-list-item-text">
-          <h3>小さく始めて大きく育てる</h3>
-          <p>
-            当制作室では、月額5万円からのWebサイト制作・運用プランをご用意しています。初期費用を抑え、まずは小さくWebサイト運用を始めてみたいという方に最適です。
-          </p>
-          <p>
-            Webサイトを活用したいけど何から始めて良いのか分からない、という場合も、ヒアリングを通じて最適なプランをご提案いたします。また、社内のWeb担当者様の育成支援も行っております。
-          </p>
-          <p>
-            もちろん、必要に応じてスポットでのご依頼も受け付けております。
-          </p>
-        </div>
-      </div>
-      <div class="feature-list-item">
-        <div class="feature-list-item-text">
-          <h3>文章制作に強い</h3>
-          <p>
-            当制作室代表の伊藤は、熊本大学文学部文学科を卒業。在学中は、日本語日本文学研究室に在籍していました。
-          </p>
-          <p>
-            また、10年以上にわたり「蓼食う本の虫」をはじめとしたWebメディア運営に携わっており、これまでに1,000本以上の記事を執筆・編集しています。
-          </p>
-          <p>
-            商品・サービスの特性や市場環境などを踏まえた上で、効果的なテキストコンテンツをご提案・制作いたします。
-          </p>
-        </div>
-      </div>
-    </div>
+<section class="feature" id="feature">
+  <div class="split-title">
+    <h2>当制作室の特徴</h2>
   </div>
-</div>
+  <ol class="feature-list">
+    <li>
+      <span class="feature-num">01</span>
+      <h3>制作から運用まで一気通貫</h3>
+      <p>
+        企画、デザイン、写真、取材、ライティング、コーディング、アクセス解析、SEO、SNS運用まで対応します。紙ものの経験もあります。難しい領域は、外部パートナーをご紹介します。
+      </p>
+    </li>
+    <li>
+      <span class="feature-num">02</span>
+      <h3>小さく始めて大きく育てる</h3>
+      <p>
+        月額5万円からの制作・運用プランがあります。何から始めるかわからない場合も、ヒアリングから提案します。スポットの依頼や、社内担当者の育成も受けています。
+      </p>
+    </li>
+    <li>
+      <span class="feature-num">03</span>
+      <h3>文章制作に強い</h3>
+      <p>
+        代表は熊本大学文学部で日本語日本文学を学び、10年以上メディアを運営して1,000本以上を書いています。商品と市場を見たうえで、テキストを提案します。
+      </p>
+    </li>
+  </ol>
+</section>
 
 <style>
-  .feature-container {
-    background-color: var(--color-surface-alt);
-    padding: 64px var(--space-gutter-lg);
-  }
-
-  .feature-line {
-    max-width: var(--width-content);
-    margin: 0 auto;
-  }
-
-  .feature-container h2 {
-    text-align: center;
-    font-size: 2rem;
-    font-weight: bold;
-    padding-top: 0;
-    line-height: 1;
-    margin-bottom: 40px;
-    letter-spacing: 0.05em;
-  }
-
-  .section-label {
-    display: block;
-    font-size: 0.45em;
-    font-weight: normal;
-    color: var(--color-text-muted);
-    letter-spacing: 0.2em;
-    margin-top: 8px;
-  }
-
   .feature-list {
-    padding-bottom: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
-  .feature-list-item {
+  .feature-list li {
+    padding: 1.1rem 1rem 1.2rem;
+    background: var(--color-white);
     border: 2px solid var(--color-black);
-    background-color: var(--color-white);
-    padding: 32px;
-    margin-bottom: 24px;
-    font-size: 1.05em;
-    line-height: 1.8;
+    border-radius: var(--radius-card);
   }
 
-  .feature-list-item:last-child {
-    margin-bottom: 0;
+  .feature-num {
+    display: inline-block;
+    margin-bottom: 0.8rem;
+    padding: 0.15rem 0.5rem;
+    border: 2px solid var(--color-black);
+    border-radius: 999px;
+    background: var(--color-yellow);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
   }
 
-  .feature-list-item-text h3 {
-    font-size: 1.4em;
-    font-weight: bold;
-    margin-bottom: 16px;
-    letter-spacing: 0.05em;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--color-border-soft);
+  .feature-list h3 {
+    margin-bottom: 0.55rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.5;
   }
 
-  .feature-list-item-text p {
-    margin-top: 16px;
+  .feature-list p {
+    color: var(--color-text-body);
+    font-size: 0.9rem;
+    line-height: 1.85;
   }
 
-  .feature-list-item-text p:first-of-type {
-    margin-top: 0;
-  }
-
-  @media screen and (max-width: 768px) {
-    .feature-container {
-      padding: 48px var(--space-gutter);
-    }
-
-    .feature-container h2 {
-      font-size: 1.6rem;
-      margin-bottom: 32px;
-    }
-
-    .feature-list-item {
-      padding: 20px;
-      margin-bottom: 16px;
-      font-size: 1rem;
-    }
-
-    .feature-list-item-text h3 {
-      font-size: 1.2em;
+  @media screen and (max-width: 800px) {
+    .feature-list {
+      grid-template-columns: 1fr;
     }
   }
 </style>

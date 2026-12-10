@@ -25,8 +25,52 @@ const { pageTitle } = Astro.props;
     <meta name="google-site-verification" content="rHslckynMi--dHV_Dy0cqgfdcS19_RN1qGASqZ2fnaM" />
   </head>
   <body>
-	<Header />
-    <slot />
-    <Navigation />
-</body>
+    <div class="site-shell">
+      <Header />
+      <main class="site-frame">
+        <span class="frame-dot frame-dot-red" aria-hidden="true"></span>
+        <span class="frame-dot frame-dot-yellow" aria-hidden="true"></span>
+        <slot />
+      </main>
+      <Navigation />
+    </div>
+  </body>
 </html>
+
+<style>
+  .site-shell {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 16px var(--space-page) 40px;
+  }
+
+  .site-frame {
+    position: relative;
+    margin-top: 22px;
+    padding: clamp(1.1rem, 2.5vw, 1.75rem);
+    background: var(--color-white);
+    border: 3px solid var(--color-black);
+    border-radius: var(--radius-frame);
+  }
+
+  .frame-dot {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--color-black);
+    border-radius: 50%;
+    z-index: 2;
+  }
+
+  .frame-dot-red {
+    top: 64px;
+    right: -9px;
+    background: var(--color-red);
+  }
+
+  .frame-dot-yellow {
+    top: 48%;
+    left: -9px;
+    background: var(--color-yellow);
+  }
+</style>
